@@ -1,0 +1,13 @@
+[Unit]
+Description=Map Ventoy virtual disk partitions
+DefaultDependencies=no
+ConditionPathExists=/etc/initrd-release
+After=systemd-udevd.service systemd-udev-trigger.service
+Before=initrd-root-device.target initrd-root-fs.target
+Wants=systemd-udev-trigger.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /usr/lib/vtoyboot/map.sh
+TimeoutStartSec=75
+RemainAfterExit=yes
